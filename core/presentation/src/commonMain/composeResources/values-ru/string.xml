@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_no_internet">Нет подключения к интернету. Проверьте сеть.</string>
+    <string name="error_server">Ошибка сервера. Попробуйте позже.</string>
+    <string name="error_unknown">Произошла непредвиденная ошибка.</string>
+    <string name="error_bad_request">Неверный запрос. Попробуйте снова.</string>
+    <string name="error_unauthorized">Сеанс истёк. Войдите снова.</string>
+    <string name="error_not_found">Запрашиваемый элемент не найден.</string>
+    <string name="error_request_timeout">Время запроса истекло. Попробуйте снова.</string>
+    <string name="error_too_many_requests">Слишком много запросов. Подождите немного.</string>
+    <string name="error_disk_full">Хранилище заполнено. Освободите место.</string>
+    <string name="error_serialization">Не удалось обработать данные. Попробуйте снова.</string>
+    <string name="error_forbidden">У вас нет разрешения на это действие.</string>
+    <string name="error_conflict">Произошёл конфликт. Обновите и попробуйте снова.</string>
+    <string name="error_payload_too_large">Данные слишком велики для отправки. Уменьшите размер.</string>
+    <string name="error_service_unavailable">Сервис временно недоступен. Попробуйте позже.</string>
+
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="retry">Повторить</string>
+    <string name="close">Закрыть</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="edit">Редактировать</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+</resources>
