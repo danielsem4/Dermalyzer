@@ -1,0 +1,129 @@
+package org.dermalyzer.feature.home.presentation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.collectLatest
+import org.dermalyzer.feature.home.presentation.components.RecentScansSection
+import org.dermalyzer.feature.home.presentation.components.SmartScannerButton
+import org.dermalyzer.feature.home.presentation.components.SubscriptionDialog
+import org.koin.compose.viewmodel.koinViewModel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+    onNavigateToScanner: () -> Unit,
+    onNavigateToProductAnalysis: (Long) -> Unit,
+    onNavigateToAllScans: () -> Unit,
+    onOpenDrawer: () -> Unit,
+    viewModel: HomeViewModel = koinViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.events.collectLatest { event ->
+            when (event) {
+                HomeEvent.NavigateToScanner -> onNavigateToScanner()
+                is HomeEvent.NavigateToProductAnalysis -> onNavigateToProductAnalysis(event.scanId)
+                HomeEvent.NavigateToAllScans -> onNavigateToAllScans()
+                HomeEvent.OpenDrawer -> onOpenDrawer()
+                is HomeEvent.ShowError -> { /* Future: show snackbar */ }
+            }
+        }
+    }
+
+    if (state.isSubscriptionDialogVisible) {
+        SubscriptionDialog(
+            plans = state.availablePlans,
+            onPlanSelected = { planId ->
+                viewModel.onAction(HomeAction.OnSubscriptionPlanSelected(planId))
+            },
+            onDismiss = {
+                viewModel.onAction(HomeAction.OnDismissSubscriptionDialog)
+            },
+        )
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Dermalyzer") },
+                navigationIcon = {
+                    IconButton(onClick = { viewModel.onAction(HomeAction.OnMenuClicked) }) {
+                        Icon(Icons.Default.Menu, contentDescription = "Menu")
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                ),
+            )
+        },
+    ) { paddingValues ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .background(MaterialTheme.colorScheme.background),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            item {
+                OutlinedTextField(
+                    value = state.searchQuery,
+                    onValueChange = { viewModel.onAction(HomeAction.OnSearchQueryChanged(it)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Search ingredients or products...") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.medium,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    ),
+                )
+            }
+
+            item {
+                SmartScannerButton(
+                    onClick = { viewModel.onAction(HomeAction.OnScanButtonClicked) },
+                )
+            }
+
+            item {
+                RecentScansSection(
+                    recentScans = state.recentScans,
+                    onScanClicked = { scanId ->
+                        viewModel.onAction(HomeAction.OnRecentScanClicked(scanId))
+                    },
+                    onViewAllClicked = {
+                        viewModel.onAction(HomeAction.OnViewAllScansClicked)
+                    },
+                )
+            }
+        }
+    }
+}
