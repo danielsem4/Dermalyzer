@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_no_internet">Sin conexi\u00f3n a internet. Verifica tu red.</string>
+    <string name="error_server">Error del servidor. Int\u00e9ntalo de nuevo m\u00e1s tarde.</string>
+    <string name="error_unknown">Ocurri\u00f3 un error inesperado.</string>
+    <string name="error_bad_request">Solicitud inv\u00e1lida. Int\u00e9ntalo de nuevo.</string>
+    <string name="error_unauthorized">Sesi\u00f3n expirada. Inicia sesi\u00f3n de nuevo.</string>
+    <string name="error_not_found">El elemento solicitado no fue encontrado.</string>
+    <string name="error_request_timeout">La solicitud expir\u00f3. Int\u00e9ntalo de nuevo.</string>
+    <string name="error_too_many_requests">Demasiadas solicitudes. Espera un momento.</string>
+    <string name="error_disk_full">Almacenamiento lleno. Libera espacio.</string>
+    <string name="error_serialization">Error al procesar los datos. Int\u00e9ntalo de nuevo.</string>
+    <string name="error_forbidden">No tienes permiso para realizar esta acci\u00f3n.</string>
+    <string name="error_conflict">Ocurri\u00f3 un conflicto. Actualiza e int\u00e9ntalo de nuevo.</string>
+    <string name="error_payload_too_large">Los datos son demasiado grandes para enviar. Reduce el tama\u00f1o.</string>
+    <string name="error_service_unavailable">Servicio no disponible temporalmente. Int\u00e9ntalo m\u00e1s tarde.</string>
+
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="retry">Reintentar</string>
+    <string name="close">Cerrar</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="edit">Editar</string>
+    <string name="yes">S\u00ed</string>
+    <string name="no">No</string>
+</resources>
