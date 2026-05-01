@@ -37,6 +37,11 @@ kotlin {
             implementation(projects.feature.home.domain)
             implementation(projects.feature.home.data)
             implementation(projects.feature.home.presentation)
+
+            // Feature: Auth
+            implementation(projects.feature.auth.domain)
+            implementation(projects.feature.auth.data)
+            implementation(projects.feature.auth.presentation)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
