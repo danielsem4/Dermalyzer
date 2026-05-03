@@ -43,7 +43,7 @@ private fun Application.seedAdminUser() {
 
     kotlinx.coroutines.runBlocking {
         if (!userRepository.existsByRole(UserRole.ADMIN)) {
-            userRepository.create(adminEmail, passwordHasher.hash(adminPassword), UserRole.ADMIN)
+            userRepository.create(adminEmail, passwordHasher.hash(adminPassword), "", UserRole.ADMIN)
             log.info("Admin user seeded: $adminEmail")
         }
     }

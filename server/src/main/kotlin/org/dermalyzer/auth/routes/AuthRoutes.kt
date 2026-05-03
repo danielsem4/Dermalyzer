@@ -16,7 +16,7 @@ import org.koin.ktor.ext.inject
 import kotlin.uuid.Uuid
 
 @Serializable
-data class RegisterRequest(val email: String, val password: String)
+data class RegisterRequest(val email: String, val password: String, val phoneNumber: String)
 
 @Serializable
 data class LoginRequest(val email: String, val password: String)
@@ -42,8 +42,9 @@ fun Route.authRoutes() {
 
             require(request.email.isNotBlank()) { "Email is required" }
             require(request.password.length >= 6) { "Password must be at least 6 characters" }
+            require(request.phoneNumber.isNotBlank()) { "Phone number is required" }
 
-            when (val result = authService.register(request.email.trim(), request.password)) {
+            when (val result = authService.register(request.email.trim(), request.password, request.phoneNumber.trim())) {
                 is AuthResult.Success -> call.respond(
                     HttpStatusCode.Created,
                     TokenResponse(result.data.accessToken, result.data.refreshToken)

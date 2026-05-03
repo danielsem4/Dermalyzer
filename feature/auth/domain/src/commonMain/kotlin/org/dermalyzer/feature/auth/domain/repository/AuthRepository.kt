@@ -6,5 +6,5 @@ import org.dermalyzer.feature.auth.domain.model.AuthTokens
 
 interface AuthRepository {
     suspend fun login(email: String, password: String): Result<AuthTokens, DataError>
-    suspend fun register(email: String, password: String): Result<AuthTokens, DataError>
+    suspend fun register(email: String, password: String, phoneNumber: String): Result<AuthTokens, DataError>
 }

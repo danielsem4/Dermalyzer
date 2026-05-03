@@ -37,10 +37,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import org.dermalyzer.core.designsystem.theme.DarkSageGreen
 import org.dermalyzer.core.designsystem.theme.SageGreen
 
 private val ScannerGradientStart = SageGreen
-private val ScannerGradientEnd = Color(0xFF6B8278)
+private val ScannerGradientEnd = DarkSageGreen
 private val GlassmorphismBackground = Color.White.copy(alpha = 0.2f)
 private val ScanLineColor = Color.White.copy(alpha = 0.4f)
 

@@ -14,8 +14,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -27,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.collectLatest
+import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
 import org.dermalyzer.feature.home.presentation.components.RecentScansSection
 import org.dermalyzer.feature.home.presentation.components.SmartScannerButton
 import org.dermalyzer.feature.home.presentation.components.SubscriptionDialog
@@ -92,18 +91,12 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             item {
-                OutlinedTextField(
+                DermalyzerTextField(
                     value = state.searchQuery,
                     onValueChange = { viewModel.onAction(HomeAction.OnSearchQueryChanged(it)) },
+                    placeholder = "Search ingredients or products...",
+                    leadingIcon = Icons.Default.Search,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Search ingredients or products...") },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    singleLine = true,
-                    shape = MaterialTheme.shapes.medium,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = MaterialTheme.colorScheme.primary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                    ),
                 )
             }
 

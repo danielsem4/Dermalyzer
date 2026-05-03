@@ -1,5 +1,6 @@
 package org.dermalyzer.di
 
+import org.dermalyzer.core.data.di.coreDataModule
 import org.dermalyzer.feature.auth.data.di.authDataModule
 import org.dermalyzer.feature.auth.presentation.di.authPresentationModule
 import org.dermalyzer.feature.home.data.di.homeDataModule
@@ -15,6 +16,7 @@ fun initKoin(
     startKoin {
         appDeclaration()
         modules(
+            coreDataModule,
             authDataModule,
             authPresentationModule,
             homeDataModule,

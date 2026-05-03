@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 
 val OffWhite = Color(0xFFF9F9F6)
 val SageGreen = Color(0xFF8DA399)
+val DarkSageGreen = Color(0xFF6B8278)
 val CharcoalGray = Color(0xFF2D3142)
 val SlateGray = Color(0xFF94A3B8)
 val PureWhite = Color(0xFFFFFFFF)

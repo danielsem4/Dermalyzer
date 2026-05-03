@@ -1,4 +1,4 @@
-package org.dermalyzer.feature.auth.presentation.components
+package org.dermalyzer.core.designsystem.components.divider
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -8,11 +8,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun AuthDivider(
+fun DermalyzerTextDivider(
+    text: String,
     modifier: Modifier = Modifier,
+    textStyle: TextStyle = MaterialTheme.typography.bodySmall,
+    textColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    dividerColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
 ) {
     Row(
         modifier = modifier,
@@ -20,17 +26,17 @@ fun AuthDivider(
     ) {
         HorizontalDivider(
             modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+            color = dividerColor,
         )
         Text(
-            text = "Or continue with",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            text = text,
+            style = textStyle,
+            color = textColor,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
         HorizontalDivider(
             modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+            color = dividerColor,
         )
     }
 }

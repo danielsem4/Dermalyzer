@@ -8,6 +8,8 @@ kotlin {
             implementation(projects.core.domain)
             implementation(projects.core.data)
             implementation(projects.feature.auth.domain)
+
+            implementation(libs.ktor.client.core)
         }
     }
 }

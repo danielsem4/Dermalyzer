@@ -1,4 +1,4 @@
-package org.dermalyzer.feature.auth.presentation.components
+package org.dermalyzer.core.designsystem.components.button
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,34 +15,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.dermalyzer.core.designsystem.theme.DarkSageGreen
 import org.dermalyzer.core.designsystem.theme.SageGreen
 
-private val GradientStart = SageGreen
-private val GradientEnd = Color(0xFF6B8278)
-
 @Composable
-fun AuthGradientButton(
+fun DermalyzerGradientButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
     enabled: Boolean = true,
+    gradientColors: List<Color> = listOf(SageGreen, DarkSageGreen),
+    disabledAlpha: Float = 0.5f,
+    contentColor: Color = Color.White,
+    shape: Shape = MaterialTheme.shapes.large,
+    height: Dp = 56.dp,
+    textStyle: TextStyle = MaterialTheme.typography.labelLarge,
 ) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
-            .clip(MaterialTheme.shapes.large)
+            .height(height)
+            .clip(shape)
             .background(
                 brush = Brush.linearGradient(
                     colors = if (enabled) {
-                        listOf(GradientStart, GradientEnd)
+                        gradientColors
                     } else {
-                        listOf(
-                            GradientStart.copy(alpha = 0.5f),
-                            GradientEnd.copy(alpha = 0.5f),
-                        )
+                        gradientColors.map { it.copy(alpha = disabledAlpha) }
                     },
                 )
             )
@@ -58,14 +62,14 @@ fun AuthGradientButton(
         if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(24.dp),
-                color = Color.White,
+                color = contentColor,
                 strokeWidth = 2.dp,
             )
         } else {
             Text(
                 text = text,
-                style = MaterialTheme.typography.labelLarge,
-                color = Color.White,
+                style = textStyle,
+                color = contentColor,
             )
         }
     }

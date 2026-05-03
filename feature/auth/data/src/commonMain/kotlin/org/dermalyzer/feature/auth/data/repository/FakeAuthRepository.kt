@@ -17,7 +17,7 @@ class FakeAuthRepository : AuthRepository {
         }
     }
 
-    override suspend fun register(email: String, password: String): Result<AuthTokens, DataError> {
+    override suspend fun register(email: String, password: String, phoneNumber: String): Result<AuthTokens, DataError> {
         delay(1000L)
         return if (email == "taken@test.com") {
             Result.Failure(DataError.Remote.CONFLICT)

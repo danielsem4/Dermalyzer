@@ -1,10 +1,8 @@
 package org.dermalyzer.feature.auth.presentation.register
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,39 +12,37 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Spa
-import org.dermalyzer.feature.auth.presentation.components.AuthIcons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.collectLatest
-import org.dermalyzer.core.designsystem.theme.SageGreen
-import org.dermalyzer.feature.auth.presentation.components.AuthDivider
-import org.dermalyzer.feature.auth.presentation.components.AuthGradientButton
-import org.dermalyzer.feature.auth.presentation.components.AuthTextField
-import org.dermalyzer.feature.auth.presentation.components.SocialLoginButton
+import org.dermalyzer.core.designsystem.components.button.DermalyzerGradientButton
+import org.dermalyzer.core.designsystem.components.button.DermalyzerIconButton
+import org.dermalyzer.core.designsystem.components.divider.DermalyzerTextDivider
+import org.dermalyzer.core.designsystem.components.icon.DermalyzerGradientCircleIcon
+import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
+import org.dermalyzer.core.designsystem.components.text.DermalyzerAnnotatedClickableText
+import org.dermalyzer.feature.auth.presentation.components.AuthIcons
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -78,24 +74,10 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(48.dp))
 
         // Welcome Section
-        Box(
-            modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(
-                    brush = Brush.linearGradient(
-                        colors = listOf(SageGreen, Color(0xFF6B8278)),
-                    )
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Default.Spa,
-                contentDescription = "Dermalyzer Logo",
-                tint = Color.White,
-                modifier = Modifier.size(36.dp),
-            )
-        }
+        DermalyzerGradientCircleIcon(
+            icon = Icons.Default.Spa,
+            contentDescription = "Dermalyzer Logo",
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -116,47 +98,72 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(40.dp))
 
         // Input Form
-        AuthTextField(
+        DermalyzerTextField(
             value = state.email,
             onValueChange = { viewModel.onAction(RegisterAction.OnEmailChanged(it)) },
             placeholder = "Email",
             leadingIcon = Icons.Default.Email,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            error = state.emailError?.asString(),
+            errorMessage = state.emailError?.asString(),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        AuthTextField(
+        DermalyzerTextField(
+            value = state.phoneNumber,
+            onValueChange = { viewModel.onAction(RegisterAction.OnPhoneNumberChanged(it)) },
+            placeholder = "Phone Number",
+            leadingIcon = Icons.Default.Phone,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+            errorMessage = state.phoneNumberError?.asString(),
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        DermalyzerTextField(
             value = state.password,
             onValueChange = { viewModel.onAction(RegisterAction.OnPasswordChanged(it)) },
             placeholder = "Password",
             leadingIcon = Icons.Default.Lock,
-            isPassword = true,
-            isPasswordVisible = state.isPasswordVisible,
-            onTogglePasswordVisibility = { viewModel.onAction(RegisterAction.OnTogglePasswordVisibility) },
+            trailingIcon = {
+                IconButton(onClick = { viewModel.onAction(RegisterAction.OnTogglePasswordVisibility) }) {
+                    Icon(
+                        imageVector = if (state.isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                        contentDescription = if (state.isPasswordVisible) "Hide password" else "Show password",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            visualTransformation = if (!state.isPasswordVisible) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            error = state.passwordError?.asString(),
+            errorMessage = state.passwordError?.asString(),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        AuthTextField(
+        DermalyzerTextField(
             value = state.confirmPassword,
             onValueChange = { viewModel.onAction(RegisterAction.OnConfirmPasswordChanged(it)) },
             placeholder = "Confirm Password",
             leadingIcon = Icons.Default.Lock,
-            isPassword = true,
-            isPasswordVisible = state.isConfirmPasswordVisible,
-            onTogglePasswordVisibility = { viewModel.onAction(RegisterAction.OnToggleConfirmPasswordVisibility) },
+            trailingIcon = {
+                IconButton(onClick = { viewModel.onAction(RegisterAction.OnToggleConfirmPasswordVisibility) }) {
+                    Icon(
+                        imageVector = if (state.isConfirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                        contentDescription = if (state.isConfirmPasswordVisible) "Hide password" else "Show password",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            visualTransformation = if (!state.isConfirmPasswordVisible) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            error = state.confirmPasswordError?.asString(),
+            errorMessage = state.confirmPasswordError?.asString(),
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         // Register Button
-        AuthGradientButton(
+        DermalyzerGradientButton(
             text = "Create Account",
             onClick = { viewModel.onAction(RegisterAction.OnRegisterClicked) },
             isLoading = state.isLoading,
@@ -166,7 +173,10 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         // Social Sign-up
-        AuthDivider(modifier = Modifier.fillMaxWidth())
+        DermalyzerTextDivider(
+            text = "Or continue with",
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -174,16 +184,28 @@ fun RegisterScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            SocialLoginButton(
+            DermalyzerIconButton(
                 text = "Google",
-                icon = AuthIcons.Google,
                 onClick = { viewModel.onAction(RegisterAction.OnGoogleSignUpClicked) },
+                leadingContent = {
+                    Image(
+                        imageVector = AuthIcons.Google,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                },
                 modifier = Modifier.weight(1f),
             )
-            SocialLoginButton(
+            DermalyzerIconButton(
                 text = "Apple",
-                icon = AuthIcons.Apple,
                 onClick = { viewModel.onAction(RegisterAction.OnAppleSignUpClicked) },
+                leadingContent = {
+                    Image(
+                        imageVector = AuthIcons.Apple,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                },
                 modifier = Modifier.weight(1f),
             )
         }
@@ -191,28 +213,11 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.weight(1f))
 
         // Login Prompt
-        val loginText = buildAnnotatedString {
-            append("Already have an account? ")
-            withStyle(
-                style = SpanStyle(
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold,
-                ),
-            ) {
-                append("Login")
-            }
-        }
-
-        Text(
-            text = loginText,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-                .padding(bottom = 32.dp)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                ) { viewModel.onAction(RegisterAction.OnLoginClicked) },
+        DermalyzerAnnotatedClickableText(
+            prefix = "Already have an account? ",
+            actionText = "Login",
+            onClick = { viewModel.onAction(RegisterAction.OnLoginClicked) },
+            modifier = Modifier.padding(bottom = 32.dp),
         )
     }
 }

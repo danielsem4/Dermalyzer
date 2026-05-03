@@ -29,6 +29,9 @@ class RegisterViewModel(
             is RegisterAction.OnEmailChanged -> {
                 _state.update { it.copy(email = action.email, emailError = null) }
             }
+            is RegisterAction.OnPhoneNumberChanged -> {
+                _state.update { it.copy(phoneNumber = action.phoneNumber, phoneNumberError = null) }
+            }
             is RegisterAction.OnPasswordChanged -> {
                 _state.update { it.copy(password = action.password, passwordError = null) }
             }
@@ -60,12 +63,18 @@ class RegisterViewModel(
         val currentState = _state.value
 
         val isEmailValid = AuthValidator.validateEmail(currentState.email)
+        val isPhoneValid = AuthValidator.validatePhoneNumber(currentState.phoneNumber)
         val isPasswordValid = AuthValidator.validatePassword(currentState.password)
         val doPasswordsMatch = currentState.password == currentState.confirmPassword
 
         if (!isEmailValid) {
             _state.update {
                 it.copy(emailError = UiText.DynamicString("Please enter a valid email"))
+            }
+        }
+        if (!isPhoneValid) {
+            _state.update {
+                it.copy(phoneNumberError = UiText.DynamicString("Please enter a valid phone number"))
             }
         }
         if (!isPasswordValid) {
@@ -78,12 +87,12 @@ class RegisterViewModel(
                 it.copy(confirmPasswordError = UiText.DynamicString("Passwords do not match"))
             }
         }
-        if (!isEmailValid || !isPasswordValid || !doPasswordsMatch) return
+        if (!isEmailValid || !isPhoneValid || !isPasswordValid || !doPasswordsMatch) return
 
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
 
-            when (val result = authRepository.register(currentState.email.trim(), currentState.password)) {
+            when (val result = authRepository.register(currentState.email.trim(), currentState.password, currentState.phoneNumber.trim())) {
                 is Result.Success -> {
                     _events.send(RegisterEvent.NavigateToHome)
                 }

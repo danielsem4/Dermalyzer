@@ -4,7 +4,7 @@ import org.dermalyzer.auth.domain.model.AuthTokens
 import kotlin.uuid.Uuid
 
 interface AuthService {
-    suspend fun register(email: String, password: String): AuthResult<AuthTokens>
+    suspend fun register(email: String, password: String, phoneNumber: String): AuthResult<AuthTokens>
     suspend fun login(email: String, password: String): AuthResult<AuthTokens>
     suspend fun refresh(refreshToken: String): AuthResult<AuthTokens>
     suspend fun me(userId: Uuid): AuthResult<UserResponse>

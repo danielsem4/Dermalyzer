@@ -32,11 +32,12 @@ class ExposedUserRepository : UserRepository {
             .singleOrNull()
     }
 
-    override suspend fun create(email: String, hashedPassword: String, role: UserRole): User = dbQuery {
+    override suspend fun create(email: String, hashedPassword: String, phoneNumber: String, role: UserRole): User = dbQuery {
         val now = Instant.now()
         val result = UsersTable.insert {
             it[UsersTable.email] = email
             it[UsersTable.hashedPassword] = hashedPassword
+            it[UsersTable.phoneNumber] = phoneNumber
             it[UsersTable.role] = role.name
             it[UsersTable.createdAt] = now
             it[UsersTable.updatedAt] = now
@@ -45,6 +46,7 @@ class ExposedUserRepository : UserRepository {
             id = result[UsersTable.id],
             email = result[UsersTable.email],
             hashedPassword = result[UsersTable.hashedPassword],
+            phoneNumber = result[UsersTable.phoneNumber],
             role = UserRole.valueOf(result[UsersTable.role]),
             createdAt = result[UsersTable.createdAt].toLocalDateTime(),
             updatedAt = result[UsersTable.updatedAt].toLocalDateTime(),
@@ -67,6 +69,7 @@ class ExposedUserRepository : UserRepository {
         id = this[UsersTable.id],
         email = this[UsersTable.email],
         hashedPassword = this[UsersTable.hashedPassword],
+        phoneNumber = this[UsersTable.phoneNumber],
         role = UserRole.valueOf(this[UsersTable.role]),
         createdAt = this[UsersTable.createdAt].toLocalDateTime(),
         updatedAt = this[UsersTable.updatedAt].toLocalDateTime(),

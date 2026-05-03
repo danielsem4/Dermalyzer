@@ -20,13 +20,13 @@ class AuthServiceImpl(
     private val jwtConfig: JwtConfig,
 ) : AuthService {
 
-    override suspend fun register(email: String, password: String): AuthResult<AuthTokens> {
+    override suspend fun register(email: String, password: String, phoneNumber: String): AuthResult<AuthTokens> {
         if (userRepository.existsByEmail(email)) {
             return AuthResult.Failure(AuthError.EmailAlreadyExists)
         }
 
         val hashedPassword = passwordHasher.hash(password)
-        val user = userRepository.create(email, hashedPassword, UserRole.SUBSCRIBER)
+        val user = userRepository.create(email, hashedPassword, phoneNumber, UserRole.SUBSCRIBER)
 
         return AuthResult.Success(generateTokenPair(user.id, user.role))
     }
