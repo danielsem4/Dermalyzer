@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_placeholder">Search ingredients or products…</string>
+    <string name="scan">Scan</string>
+    <string name="scan_title">Scan Product or Ingredients</string>
+    <string name="scan_subtitle">Camera will auto-detect barcode or text</string>
+    <string name="recent_scans">Recent Scans</string>
+    <string name="no_scans_empty_state">No scans yet. Try scanning a product!</string>
+    <string name="safety_safe">Safe</string>
+    <string name="safety_good">Good</string>
+    <string name="safety_moderate">Moderate</string>
+    <string name="safety_caution">Caution</string>
+    <string name="safety_avoid">Avoid</string>
+    <string name="subscription_title">Unlock Smart Scanner</string>
+    <string name="subscription_description">Subscribe to scan products and get detailed ingredient analysis.</string>
+    <string name="maybe_later">Maybe Later</string>
+    <string name="popular">POPULAR</string>
+</resources>

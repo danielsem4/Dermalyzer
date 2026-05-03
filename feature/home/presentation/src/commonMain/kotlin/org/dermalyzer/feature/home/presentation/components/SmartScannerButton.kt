@@ -37,8 +37,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import dermalyzer.feature.home.presentation.generated.resources.Res
+import dermalyzer.feature.home.presentation.generated.resources.scan
+import dermalyzer.feature.home.presentation.generated.resources.scan_subtitle
+import dermalyzer.feature.home.presentation.generated.resources.scan_title
 import org.dermalyzer.core.designsystem.theme.DarkSageGreen
 import org.dermalyzer.core.designsystem.theme.SageGreen
+import org.jetbrains.compose.resources.stringResource
 
 private val ScannerGradientStart = SageGreen
 private val ScannerGradientEnd = DarkSageGreen
@@ -120,20 +125,20 @@ fun SmartScannerButton(
             ) {
                 Icon(
                     imageVector = Icons.Default.CameraAlt,
-                    contentDescription = "Scan",
+                    contentDescription = stringResource(Res.string.scan),
                     tint = Color.White,
                     modifier = Modifier.size(32.dp),
                 )
             }
 
             Text(
-                text = "Scan Product or Ingredients",
+                text = stringResource(Res.string.scan_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White,
             )
 
             Text(
-                text = "Camera will auto-detect barcode or text",
+                text = stringResource(Res.string.scan_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = Color.White.copy(alpha = 0.8f),
             )

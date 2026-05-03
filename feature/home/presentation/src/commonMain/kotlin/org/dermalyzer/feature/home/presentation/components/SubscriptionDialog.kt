@@ -31,7 +31,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dermalyzer.core.presentation.generated.resources.Res as CoreRes
+import dermalyzer.core.presentation.generated.resources.selected
+import dermalyzer.core.presentation.generated.resources.subscribe
+import dermalyzer.feature.home.presentation.generated.resources.Res
+import dermalyzer.feature.home.presentation.generated.resources.maybe_later
+import dermalyzer.feature.home.presentation.generated.resources.popular
+import dermalyzer.feature.home.presentation.generated.resources.subscription_description
+import dermalyzer.feature.home.presentation.generated.resources.subscription_title
 import org.dermalyzer.feature.home.domain.model.SubscriptionPlan
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SubscriptionDialog(
@@ -60,7 +69,7 @@ fun SubscriptionDialog(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Unlock Smart Scanner",
+                    text = stringResource(Res.string.subscription_title),
                     style = MaterialTheme.typography.headlineMedium,
                     textAlign = TextAlign.Center,
                 )
@@ -71,7 +80,7 @@ fun SubscriptionDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    text = "Subscribe to scan products and get detailed ingredient analysis.",
+                    text = stringResource(Res.string.subscription_description),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -96,12 +105,12 @@ fun SubscriptionDialog(
                     containerColor = MaterialTheme.colorScheme.primary,
                 ),
             ) {
-                Text("Subscribe")
+                Text(stringResource(CoreRes.string.subscribe))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Maybe Later")
+                Text(stringResource(Res.string.maybe_later))
             }
         },
     )
@@ -151,7 +160,7 @@ private fun PlanCard(
                     )
                     if (plan.isPopular) {
                         Text(
-                            text = "POPULAR",
+                            text = stringResource(Res.string.popular),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier
@@ -170,7 +179,7 @@ private fun PlanCard(
             if (isSelected) {
                 Icon(
                     imageVector = Icons.Default.Check,
-                    contentDescription = "Selected",
+                    contentDescription = stringResource(CoreRes.string.selected),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }

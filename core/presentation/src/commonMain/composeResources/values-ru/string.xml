@@ -24,4 +24,20 @@
     <string name="edit">Редактировать</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
+
+    <string name="app_name">Dermalyzer</string>
+    <string name="email">Электронная почта</string>
+    <string name="password">Пароль</string>
+    <string name="confirm_password">Подтвердите пароль</string>
+    <string name="phone_number">Номер телефона</string>
+    <string name="hide_password">Скрыть пароль</string>
+    <string name="show_password">Показать пароль</string>
+    <string name="or_continue_with">Или продолжить с</string>
+    <string name="google">Google</string>
+    <string name="apple">Apple</string>
+    <string name="login">Войти</string>
+    <string name="subscribe">Подписаться</string>
+    <string name="view_all">Показать все</string>
+    <string name="menu">Меню</string>
+    <string name="selected">Выбрано</string>
 </resources>

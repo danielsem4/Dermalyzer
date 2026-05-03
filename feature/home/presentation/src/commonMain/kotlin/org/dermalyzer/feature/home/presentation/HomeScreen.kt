@@ -24,11 +24,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dermalyzer.core.presentation.generated.resources.Res as CoreRes
+import dermalyzer.core.presentation.generated.resources.app_name
+import dermalyzer.core.presentation.generated.resources.menu
+import dermalyzer.feature.home.presentation.generated.resources.Res
+import dermalyzer.feature.home.presentation.generated.resources.search_placeholder
 import kotlinx.coroutines.flow.collectLatest
 import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
 import org.dermalyzer.feature.home.presentation.components.RecentScansSection
 import org.dermalyzer.feature.home.presentation.components.SmartScannerButton
 import org.dermalyzer.feature.home.presentation.components.SubscriptionDialog
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -69,10 +75,10 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Dermalyzer") },
+                title = { Text(stringResource(CoreRes.string.app_name)) },
                 navigationIcon = {
                     IconButton(onClick = { viewModel.onAction(HomeAction.OnMenuClicked) }) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menu")
+                        Icon(Icons.Default.Menu, contentDescription = stringResource(CoreRes.string.menu))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -94,7 +100,7 @@ fun HomeScreen(
                 DermalyzerTextField(
                     value = state.searchQuery,
                     onValueChange = { viewModel.onAction(HomeAction.OnSearchQueryChanged(it)) },
-                    placeholder = "Search ingredients or products...",
+                    placeholder = stringResource(Res.string.search_placeholder),
                     leadingIcon = Icons.Default.Search,
                     modifier = Modifier.fillMaxWidth(),
                 )

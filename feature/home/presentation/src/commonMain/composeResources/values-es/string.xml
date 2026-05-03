@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_placeholder">Buscar ingredientes o productos…</string>
+    <string name="scan">Escanear</string>
+    <string name="scan_title">Escanear producto o ingredientes</string>
+    <string name="scan_subtitle">La c\u00e1mara detectar\u00e1 autom\u00e1ticamente c\u00f3digos o texto</string>
+    <string name="recent_scans">Escaneos recientes</string>
+    <string name="no_scans_empty_state">\u00a1A\u00fan no hay escaneos. Prueba escanear un producto!</string>
+    <string name="safety_safe">Seguro</string>
+    <string name="safety_good">Bueno</string>
+    <string name="safety_moderate">Moderado</string>
+    <string name="safety_caution">Precauci\u00f3n</string>
+    <string name="safety_avoid">Evitar</string>
+    <string name="subscription_title">Desbloquear esc\u00e1ner inteligente</string>
+    <string name="subscription_description">Suscr\u00edbete para escanear productos y obtener an\u00e1lisis detallado de ingredientes.</string>
+    <string name="maybe_later">Quiz\u00e1s m\u00e1s tarde</string>
+    <string name="popular">POPULAR</string>
+</resources>

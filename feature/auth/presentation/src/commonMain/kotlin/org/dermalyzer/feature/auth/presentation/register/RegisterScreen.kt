@@ -35,6 +35,22 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dermalyzer.core.presentation.generated.resources.Res as CoreRes
+import dermalyzer.core.presentation.generated.resources.apple
+import dermalyzer.core.presentation.generated.resources.confirm_password
+import dermalyzer.core.presentation.generated.resources.email
+import dermalyzer.core.presentation.generated.resources.google
+import dermalyzer.core.presentation.generated.resources.hide_password
+import dermalyzer.core.presentation.generated.resources.login
+import dermalyzer.core.presentation.generated.resources.or_continue_with
+import dermalyzer.core.presentation.generated.resources.password
+import dermalyzer.core.presentation.generated.resources.phone_number
+import dermalyzer.core.presentation.generated.resources.show_password
+import dermalyzer.feature.auth.presentation.generated.resources.Res
+import dermalyzer.feature.auth.presentation.generated.resources.create_account
+import dermalyzer.feature.auth.presentation.generated.resources.create_account_subtitle
+import dermalyzer.feature.auth.presentation.generated.resources.dermalyzer_logo
+import dermalyzer.feature.auth.presentation.generated.resources.have_account_prompt
 import kotlinx.coroutines.flow.collectLatest
 import org.dermalyzer.core.designsystem.components.button.DermalyzerGradientButton
 import org.dermalyzer.core.designsystem.components.button.DermalyzerIconButton
@@ -43,6 +59,7 @@ import org.dermalyzer.core.designsystem.components.icon.DermalyzerGradientCircle
 import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
 import org.dermalyzer.core.designsystem.components.text.DermalyzerAnnotatedClickableText
 import org.dermalyzer.feature.auth.presentation.components.AuthIcons
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -76,13 +93,13 @@ fun RegisterScreen(
         // Welcome Section
         DermalyzerGradientCircleIcon(
             icon = Icons.Default.Spa,
-            contentDescription = "Dermalyzer Logo",
+            contentDescription = stringResource(Res.string.dermalyzer_logo),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Create Account",
+            text = stringResource(Res.string.create_account),
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -90,7 +107,7 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Join Dermalyzer and discover what's in your products",
+            text = stringResource(Res.string.create_account_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -101,7 +118,7 @@ fun RegisterScreen(
         DermalyzerTextField(
             value = state.email,
             onValueChange = { viewModel.onAction(RegisterAction.OnEmailChanged(it)) },
-            placeholder = "Email",
+            placeholder = stringResource(CoreRes.string.email),
             leadingIcon = Icons.Default.Email,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             errorMessage = state.emailError?.asString(),
@@ -112,7 +129,7 @@ fun RegisterScreen(
         DermalyzerTextField(
             value = state.phoneNumber,
             onValueChange = { viewModel.onAction(RegisterAction.OnPhoneNumberChanged(it)) },
-            placeholder = "Phone Number",
+            placeholder = stringResource(CoreRes.string.phone_number),
             leadingIcon = Icons.Default.Phone,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             errorMessage = state.phoneNumberError?.asString(),
@@ -123,13 +140,15 @@ fun RegisterScreen(
         DermalyzerTextField(
             value = state.password,
             onValueChange = { viewModel.onAction(RegisterAction.OnPasswordChanged(it)) },
-            placeholder = "Password",
+            placeholder = stringResource(CoreRes.string.password),
             leadingIcon = Icons.Default.Lock,
             trailingIcon = {
                 IconButton(onClick = { viewModel.onAction(RegisterAction.OnTogglePasswordVisibility) }) {
                     Icon(
                         imageVector = if (state.isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                        contentDescription = if (state.isPasswordVisible) "Hide password" else "Show password",
+                        contentDescription = stringResource(
+                            if (state.isPasswordVisible) CoreRes.string.hide_password else CoreRes.string.show_password,
+                        ),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -144,13 +163,15 @@ fun RegisterScreen(
         DermalyzerTextField(
             value = state.confirmPassword,
             onValueChange = { viewModel.onAction(RegisterAction.OnConfirmPasswordChanged(it)) },
-            placeholder = "Confirm Password",
+            placeholder = stringResource(CoreRes.string.confirm_password),
             leadingIcon = Icons.Default.Lock,
             trailingIcon = {
                 IconButton(onClick = { viewModel.onAction(RegisterAction.OnToggleConfirmPasswordVisibility) }) {
                     Icon(
                         imageVector = if (state.isConfirmPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                        contentDescription = if (state.isConfirmPasswordVisible) "Hide password" else "Show password",
+                        contentDescription = stringResource(
+                            if (state.isConfirmPasswordVisible) CoreRes.string.hide_password else CoreRes.string.show_password,
+                        ),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -164,7 +185,7 @@ fun RegisterScreen(
 
         // Register Button
         DermalyzerGradientButton(
-            text = "Create Account",
+            text = stringResource(Res.string.create_account),
             onClick = { viewModel.onAction(RegisterAction.OnRegisterClicked) },
             isLoading = state.isLoading,
             enabled = !state.isLoading,
@@ -174,7 +195,7 @@ fun RegisterScreen(
 
         // Social Sign-up
         DermalyzerTextDivider(
-            text = "Or continue with",
+            text = stringResource(CoreRes.string.or_continue_with),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -185,7 +206,7 @@ fun RegisterScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             DermalyzerIconButton(
-                text = "Google",
+                text = stringResource(CoreRes.string.google),
                 onClick = { viewModel.onAction(RegisterAction.OnGoogleSignUpClicked) },
                 leadingContent = {
                     Image(
@@ -197,7 +218,7 @@ fun RegisterScreen(
                 modifier = Modifier.weight(1f),
             )
             DermalyzerIconButton(
-                text = "Apple",
+                text = stringResource(CoreRes.string.apple),
                 onClick = { viewModel.onAction(RegisterAction.OnAppleSignUpClicked) },
                 leadingContent = {
                     Image(
@@ -214,8 +235,8 @@ fun RegisterScreen(
 
         // Login Prompt
         DermalyzerAnnotatedClickableText(
-            prefix = "Already have an account? ",
-            actionText = "Login",
+            prefix = stringResource(Res.string.have_account_prompt),
+            actionText = stringResource(CoreRes.string.login),
             onClick = { viewModel.onAction(RegisterAction.OnLoginClicked) },
             modifier = Modifier.padding(bottom = 32.dp),
         )

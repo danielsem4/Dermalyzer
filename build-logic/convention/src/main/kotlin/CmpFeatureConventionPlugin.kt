@@ -14,6 +14,8 @@ class CmpFeatureConventionPlugin : Plugin<Project> {
                     "commonMainImplementation"(project(":core:presentation"))
                     "commonMainImplementation"(project(":core:designsystem"))
 
+                    "commonMainImplementation"(libs.findLibrary("compose-components-resources").get())
+
                     "commonMainImplementation"(platform(libs.findLibrary("koin-bom").get()))
 
                     "commonMainImplementation"(libs.findLibrary("koin-compose").get())

@@ -37,6 +37,23 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dermalyzer.core.presentation.generated.resources.Res as CoreRes
+import dermalyzer.core.presentation.generated.resources.app_name
+import dermalyzer.core.presentation.generated.resources.apple
+import dermalyzer.core.presentation.generated.resources.email
+import dermalyzer.core.presentation.generated.resources.google
+import dermalyzer.core.presentation.generated.resources.hide_password
+import dermalyzer.core.presentation.generated.resources.login
+import dermalyzer.core.presentation.generated.resources.or_continue_with
+import dermalyzer.core.presentation.generated.resources.password
+import dermalyzer.core.presentation.generated.resources.show_password
+import dermalyzer.feature.auth.presentation.generated.resources.Res
+import dermalyzer.feature.auth.presentation.generated.resources.app_tagline
+import dermalyzer.feature.auth.presentation.generated.resources.continue_as_guest
+import dermalyzer.feature.auth.presentation.generated.resources.dermalyzer_logo
+import dermalyzer.feature.auth.presentation.generated.resources.forgot_password
+import dermalyzer.feature.auth.presentation.generated.resources.no_account_prompt
+import dermalyzer.feature.auth.presentation.generated.resources.quick_signup
 import kotlinx.coroutines.flow.collectLatest
 import org.dermalyzer.core.designsystem.components.button.DermalyzerGradientButton
 import org.dermalyzer.core.designsystem.components.button.DermalyzerIconButton
@@ -45,6 +62,7 @@ import org.dermalyzer.core.designsystem.components.icon.DermalyzerGradientCircle
 import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
 import org.dermalyzer.core.designsystem.components.text.DermalyzerAnnotatedClickableText
 import org.dermalyzer.feature.auth.presentation.components.AuthIcons
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -80,13 +98,13 @@ fun LoginScreen(
         // Welcome Section
         DermalyzerGradientCircleIcon(
             icon = Icons.Default.Spa,
-            contentDescription = "Dermalyzer Logo",
+            contentDescription = stringResource(Res.string.dermalyzer_logo),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Dermalyzer",
+            text = stringResource(CoreRes.string.app_name),
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -94,7 +112,7 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Your personal beauty & skincare advisor",
+            text = stringResource(Res.string.app_tagline),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -105,7 +123,7 @@ fun LoginScreen(
         DermalyzerTextField(
             value = state.email,
             onValueChange = { viewModel.onAction(LoginAction.OnEmailChanged(it)) },
-            placeholder = "Email",
+            placeholder = stringResource(CoreRes.string.email),
             leadingIcon = Icons.Default.Email,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             errorMessage = state.emailError?.asString(),
@@ -116,13 +134,15 @@ fun LoginScreen(
         DermalyzerTextField(
             value = state.password,
             onValueChange = { viewModel.onAction(LoginAction.OnPasswordChanged(it)) },
-            placeholder = "Password",
+            placeholder = stringResource(CoreRes.string.password),
             leadingIcon = Icons.Default.Lock,
             trailingIcon = {
                 IconButton(onClick = { viewModel.onAction(LoginAction.OnTogglePasswordVisibility) }) {
                     Icon(
                         imageVector = if (state.isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                        contentDescription = if (state.isPasswordVisible) "Hide password" else "Show password",
+                        contentDescription = stringResource(
+                            if (state.isPasswordVisible) CoreRes.string.hide_password else CoreRes.string.show_password,
+                        ),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -136,7 +156,7 @@ fun LoginScreen(
 
         // Forgot Password
         Text(
-            text = "Forgot password?",
+            text = stringResource(Res.string.forgot_password),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier
@@ -151,7 +171,7 @@ fun LoginScreen(
 
         // Login Button
         DermalyzerGradientButton(
-            text = "Login",
+            text = stringResource(CoreRes.string.login),
             onClick = { viewModel.onAction(LoginAction.OnLoginClicked) },
             isLoading = state.isLoading,
             enabled = !state.isLoading,
@@ -161,7 +181,7 @@ fun LoginScreen(
 
         // Social Login
         DermalyzerTextDivider(
-            text = "Or continue with",
+            text = stringResource(CoreRes.string.or_continue_with),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -172,7 +192,7 @@ fun LoginScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             DermalyzerIconButton(
-                text = "Google",
+                text = stringResource(CoreRes.string.google),
                 onClick = { viewModel.onAction(LoginAction.OnGoogleLoginClicked) },
                 leadingContent = {
                     Image(
@@ -184,7 +204,7 @@ fun LoginScreen(
                 modifier = Modifier.weight(1f),
             )
             DermalyzerIconButton(
-                text = "Apple",
+                text = stringResource(CoreRes.string.apple),
                 onClick = { viewModel.onAction(LoginAction.OnAppleLoginClicked) },
                 leadingContent = {
                     Image(
@@ -201,7 +221,7 @@ fun LoginScreen(
 
         // Continue as Guest
         Text(
-            text = "Continue as Guest",
+            text = stringResource(Res.string.continue_as_guest),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
@@ -215,8 +235,8 @@ fun LoginScreen(
 
         // Sign-up Prompt
         DermalyzerAnnotatedClickableText(
-            prefix = "Don't have an account? ",
-            actionText = "Quick Signup",
+            prefix = stringResource(Res.string.no_account_prompt),
+            actionText = stringResource(Res.string.quick_signup),
             onClick = { viewModel.onAction(LoginAction.OnSignUpClicked) },
             modifier = Modifier.padding(bottom = 32.dp),
         )

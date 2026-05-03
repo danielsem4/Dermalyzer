@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dermalyzer_logo">Logo de Dermalyzer</string>
+    <string name="app_tagline">Tu asesor personal de belleza y cuidado de la piel</string>
+    <string name="create_account">Crear cuenta</string>
+    <string name="create_account_subtitle">\u00danete a Dermalyzer y descubre qu\u00e9 hay en tus productos</string>
+    <string name="forgot_password">\u00bfOlvidaste tu contrase\u00f1a?</string>
+    <string name="continue_as_guest">Continuar como invitado</string>
+    <string name="no_account_prompt">\u00bfNo tienes cuenta? </string>
+    <string name="quick_signup">Registro r\u00e1pido</string>
+    <string name="have_account_prompt">\u00bfYa tienes cuenta? </string>
+</resources>

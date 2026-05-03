@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dermalyzer_logo">Логотип Dermalyzer</string>
+    <string name="app_tagline">Ваш личный консультант по красоте и уходу за кожей</string>
+    <string name="create_account">Создать аккаунт</string>
+    <string name="create_account_subtitle">Присоединяйтесь к Dermalyzer и узнайте, что в ваших продуктах</string>
+    <string name="forgot_password">Забыли пароль?</string>
+    <string name="continue_as_guest">Продолжить как гость</string>
+    <string name="no_account_prompt">Нет аккаунта? </string>
+    <string name="quick_signup">Быстрая регистрация</string>
+    <string name="have_account_prompt">Уже есть аккаунт? </string>
+</resources>

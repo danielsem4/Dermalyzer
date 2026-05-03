@@ -12,7 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dermalyzer.core.presentation.generated.resources.Res as CoreRes
+import dermalyzer.core.presentation.generated.resources.view_all
+import dermalyzer.feature.home.presentation.generated.resources.Res
+import dermalyzer.feature.home.presentation.generated.resources.no_scans_empty_state
+import dermalyzer.feature.home.presentation.generated.resources.recent_scans
 import org.dermalyzer.feature.home.domain.model.RecentScan
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun RecentScansSection(
@@ -31,13 +37,13 @@ fun RecentScansSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Recent Scans",
+                text = stringResource(Res.string.recent_scans),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             TextButton(onClick = onViewAllClicked) {
                 Text(
-                    text = "View All",
+                    text = stringResource(CoreRes.string.view_all),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -46,7 +52,7 @@ fun RecentScansSection(
 
         if (recentScans.isEmpty()) {
             Text(
-                text = "No scans yet. Try scanning a product!",
+                text = stringResource(Res.string.no_scans_empty_state),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 24.dp),

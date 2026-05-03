@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dermalyzer_logo">Dermalyzer Logo</string>
+    <string name="app_tagline">Your personal beauty &amp; skincare advisor</string>
+    <string name="create_account">Create Account</string>
+    <string name="create_account_subtitle">Join Dermalyzer and discover what\'s in your products</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="no_account_prompt">Don\'t have an account? </string>
+    <string name="quick_signup">Quick Signup</string>
+    <string name="have_account_prompt">Already have an account? </string>
+</resources>

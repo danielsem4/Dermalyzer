@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_placeholder">Поиск ингредиентов или продуктов…</string>
+    <string name="scan">Сканировать</string>
+    <string name="scan_title">Сканировать продукт или ингредиенты</string>
+    <string name="scan_subtitle">Камера автоматически определит штрих-код или текст</string>
+    <string name="recent_scans">Недавние сканирования</string>
+    <string name="no_scans_empty_state">Пока нет сканирований. Попробуйте отсканировать продукт!</string>
+    <string name="safety_safe">Безопасно</string>
+    <string name="safety_good">Хорошо</string>
+    <string name="safety_moderate">Умеренно</string>
+    <string name="safety_caution">Осторожно</string>
+    <string name="safety_avoid">Избегать</string>
+    <string name="subscription_title">Разблокировать умный сканер</string>
+    <string name="subscription_description">Подпишитесь, чтобы сканировать продукты и получать подробный анализ ингредиентов.</string>
+    <string name="maybe_later">Может быть позже</string>
+    <string name="popular">ПОПУЛЯРНОЕ</string>
+</resources>

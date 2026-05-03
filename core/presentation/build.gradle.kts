@@ -2,6 +2,10 @@ plugins {
     alias(libs.plugins.convention.cmp.library)
 }
 
+compose.resources {
+    publicResClass = true
+}
+
 kotlin {
     sourceSets {
         commonMain.dependencies {

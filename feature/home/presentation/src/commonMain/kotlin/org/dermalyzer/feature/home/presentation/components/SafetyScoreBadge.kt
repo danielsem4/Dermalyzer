@@ -8,8 +8,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import dermalyzer.feature.home.presentation.generated.resources.Res
+import dermalyzer.feature.home.presentation.generated.resources.safety_avoid
+import dermalyzer.feature.home.presentation.generated.resources.safety_caution
+import dermalyzer.feature.home.presentation.generated.resources.safety_good
+import dermalyzer.feature.home.presentation.generated.resources.safety_moderate
+import dermalyzer.feature.home.presentation.generated.resources.safety_safe
 import org.dermalyzer.core.designsystem.theme.DermalyzerTheme
 import org.dermalyzer.feature.home.domain.model.SafetyLevel
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SafetyScoreBadge(
@@ -18,16 +25,16 @@ fun SafetyScoreBadge(
 ) {
     val extended = DermalyzerTheme.extendedColors
 
-    val (backgroundColor, textColor, label) = when (safetyLevel) {
-        SafetyLevel.SAFE -> Triple(extended.safeBackground, extended.safeOnBackground, "Safe")
-        SafetyLevel.GENERALLY_SAFE -> Triple(extended.safeBackground, extended.safeOnBackground, "Good")
-        SafetyLevel.MODERATE -> Triple(extended.warningBackground, extended.warningOnBackground, "Moderate")
-        SafetyLevel.CAUTION -> Triple(extended.dangerBackground, extended.dangerOnBackground, "Caution")
-        SafetyLevel.AVOID -> Triple(extended.dangerBackground, extended.dangerOnBackground, "Avoid")
+    val (backgroundColor, textColor, labelRes) = when (safetyLevel) {
+        SafetyLevel.SAFE -> Triple(extended.safeBackground, extended.safeOnBackground, Res.string.safety_safe)
+        SafetyLevel.GENERALLY_SAFE -> Triple(extended.safeBackground, extended.safeOnBackground, Res.string.safety_good)
+        SafetyLevel.MODERATE -> Triple(extended.warningBackground, extended.warningOnBackground, Res.string.safety_moderate)
+        SafetyLevel.CAUTION -> Triple(extended.dangerBackground, extended.dangerOnBackground, Res.string.safety_caution)
+        SafetyLevel.AVOID -> Triple(extended.dangerBackground, extended.dangerOnBackground, Res.string.safety_avoid)
     }
 
     Text(
-        text = label,
+        text = stringResource(labelRes),
         style = MaterialTheme.typography.labelMedium,
         color = textColor,
         modifier = modifier
