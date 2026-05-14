@@ -1,50 +1,56 @@
 package org.dermalyzer.feature.auth.data.repository
 
 import io.ktor.client.HttpClient
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
-import org.dermalyzer.core.data.networking.safeApiCall
+import org.dermalyzer.core.data.networking.post
 import org.dermalyzer.core.domain.util.DataError
 import org.dermalyzer.core.domain.util.Result
 import org.dermalyzer.core.domain.util.map
 import org.dermalyzer.feature.auth.data.dto.LoginRequestDto
+import org.dermalyzer.feature.auth.data.dto.LoginResponseDto
 import org.dermalyzer.feature.auth.data.dto.RegisterRequestDto
-import org.dermalyzer.feature.auth.data.dto.TokenResponseDto
-import org.dermalyzer.feature.auth.domain.model.AuthTokens
+import org.dermalyzer.feature.auth.data.dto.RegisterResponseDto
+import org.dermalyzer.feature.auth.data.dto.UserDto
+import org.dermalyzer.feature.auth.domain.model.LoginResult
+import org.dermalyzer.feature.auth.domain.model.User
 import org.dermalyzer.feature.auth.domain.repository.AuthRepository
 
 class KtorAuthRepository(
     private val httpClient: HttpClient,
 ) : AuthRepository {
 
-    override suspend fun login(email: String, password: String): Result<AuthTokens, DataError> {
-        return safeApiCall<TokenResponseDto> {
-            httpClient.post("auth/login") {
-                setBody(LoginRequestDto(email = email, password = password))
-            }
-        }.map { it.toAuthTokens() }
+    override suspend fun login(email: String, password: String): Result<LoginResult, DataError> {
+        return httpClient.post<LoginRequestDto, LoginResponseDto>(
+            route = "auth/login",
+            body = LoginRequestDto(email = email, password = password),
+        ).map { it.toLoginResult() }
     }
 
     override suspend fun register(
+        fullName: String,
         email: String,
         password: String,
         phoneNumber: String,
-    ): Result<AuthTokens, DataError> {
-        return safeApiCall<TokenResponseDto> {
-            httpClient.post("auth/register") {
-                setBody(
-                    RegisterRequestDto(
-                        email = email,
-                        password = password,
-                        phoneNumber = phoneNumber,
-                    )
-                )
-            }
-        }.map { it.toAuthTokens() }
+    ): Result<String, DataError> {
+        return httpClient.post<RegisterRequestDto, RegisterResponseDto>(
+            route = "auth/register",
+            body = RegisterRequestDto(
+                fullName = fullName,
+                email = email,
+                password = password,
+                phoneNumber = phoneNumber,
+            ),
+        ).map { it.message }
     }
 
-    private fun TokenResponseDto.toAuthTokens() = AuthTokens(
-        accessToken = accessToken,
-        refreshToken = refreshToken,
+    private fun LoginResponseDto.toLoginResult() = LoginResult(
+        token = token,
+        user = user.toUser(),
+    )
+
+    private fun UserDto.toUser() = User(
+        id = id,
+        email = email,
+        name = name,
+        phoneNumber = phoneNumber,
     )
 }

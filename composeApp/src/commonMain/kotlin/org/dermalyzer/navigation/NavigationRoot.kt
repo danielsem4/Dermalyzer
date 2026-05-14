@@ -42,11 +42,6 @@ fun NavigationRoot(
             }
             composable<RegisterScreenRoute> {
                 RegisterScreen(
-                    onNavigateToHome = {
-                        navController.navigate(HomeScreenRoute) {
-                            popUpTo(AuthGraph) { inclusive = true }
-                        }
-                    },
                     onNavigateToLogin = {
                         navController.popBackStack()
                     },

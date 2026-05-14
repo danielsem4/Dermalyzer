@@ -6,6 +6,11 @@ object AuthValidator {
     private const val MIN_PASSWORD_LENGTH = 6
     private const val MIN_PHONE_LENGTH = 7
 
+    private const val MIN_FULL_NAME_LENGTH = 2
+
+    fun validateFullName(name: String): Boolean =
+        name.trim().length >= MIN_FULL_NAME_LENGTH
+
     fun validateEmail(email: String): Boolean =
         email.isNotBlank() && EMAIL_REGEX.matches(email.trim())
 

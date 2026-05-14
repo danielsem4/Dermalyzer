@@ -11,6 +11,7 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.domain)
             implementation(libs.compose.components.resources)
+            implementation(libs.jetbrains.lifecycle.compose)
         }
     }
 }

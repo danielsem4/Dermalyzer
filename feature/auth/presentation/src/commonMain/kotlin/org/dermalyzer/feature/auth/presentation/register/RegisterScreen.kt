@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.filled.Visibility
@@ -26,8 +28,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -39,6 +43,7 @@ import dermalyzer.core.presentation.generated.resources.Res as CoreRes
 import dermalyzer.core.presentation.generated.resources.apple
 import dermalyzer.core.presentation.generated.resources.confirm_password
 import dermalyzer.core.presentation.generated.resources.email
+import dermalyzer.core.presentation.generated.resources.full_name
 import dermalyzer.core.presentation.generated.resources.google
 import dermalyzer.core.presentation.generated.resources.hide_password
 import dermalyzer.core.presentation.generated.resources.login
@@ -51,43 +56,52 @@ import dermalyzer.feature.auth.presentation.generated.resources.create_account
 import dermalyzer.feature.auth.presentation.generated.resources.create_account_subtitle
 import dermalyzer.feature.auth.presentation.generated.resources.dermalyzer_logo
 import dermalyzer.feature.auth.presentation.generated.resources.have_account_prompt
-import kotlinx.coroutines.flow.collectLatest
 import org.dermalyzer.core.designsystem.components.button.DermalyzerGradientButton
 import org.dermalyzer.core.designsystem.components.button.DermalyzerIconButton
 import org.dermalyzer.core.designsystem.components.divider.DermalyzerTextDivider
 import org.dermalyzer.core.designsystem.components.icon.DermalyzerGradientCircleIcon
 import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
 import org.dermalyzer.core.designsystem.components.text.DermalyzerAnnotatedClickableText
+import org.dermalyzer.core.designsystem.components.toast.DermalyzerToastMessage
+import org.dermalyzer.core.designsystem.components.toast.ToastType
+import org.dermalyzer.core.presentation.util.ObserveAsEvents
+import org.dermalyzer.core.presentation.util.UiText
 import org.dermalyzer.feature.auth.presentation.components.AuthIcons
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun RegisterScreen(
-    onNavigateToHome: () -> Unit,
     onNavigateToLogin: () -> Unit,
     viewModel: RegisterViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var toastMessage by remember { mutableStateOf<UiText?>(null) }
+    var toastType by remember { mutableStateOf(ToastType.Normal) }
 
-    LaunchedEffect(Unit) {
-        viewModel.events.collectLatest { event ->
-            when (event) {
-                RegisterEvent.NavigateToHome -> onNavigateToHome()
-                RegisterEvent.NavigateToLogin -> onNavigateToLogin()
-                is RegisterEvent.ShowError -> { /* Future: show snackbar */ }
+    ObserveAsEvents(viewModel.events) { event ->
+        when (event) {
+            is RegisterEvent.ShowSuccess -> {
+                toastMessage = event.message
+                toastType = ToastType.Success
+            }
+            RegisterEvent.NavigateToLogin -> onNavigateToLogin()
+            is RegisterEvent.ShowError -> {
+                toastMessage = event.message
+                toastType = ToastType.Error
             }
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
         Spacer(modifier = Modifier.height(48.dp))
 
         // Welcome Section
@@ -115,6 +129,16 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(40.dp))
 
         // Input Form
+        DermalyzerTextField(
+            value = state.fullName,
+            onValueChange = { viewModel.onAction(RegisterAction.OnFullNameChanged(it)) },
+            placeholder = stringResource(CoreRes.string.full_name),
+            leadingIcon = Icons.Default.Person,
+            errorMessage = state.fullNameError?.asString(),
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         DermalyzerTextField(
             value = state.email,
             onValueChange = { viewModel.onAction(RegisterAction.OnEmailChanged(it)) },
@@ -239,6 +263,13 @@ fun RegisterScreen(
             actionText = stringResource(CoreRes.string.login),
             onClick = { viewModel.onAction(RegisterAction.OnLoginClicked) },
             modifier = Modifier.padding(bottom = 32.dp),
+        )
+        }
+
+        DermalyzerToastMessage(
+            message = toastMessage?.asString(),
+            type = toastType,
+            onDismiss = { toastMessage = null },
         )
     }
 }

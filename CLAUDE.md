@@ -13,7 +13,6 @@ Clean Architecture with MVVM/MVI. Modular structure following the promsMultiplat
 | `core/` | Shared foundation: domain (Result, DataError, interfaces), data (networking, auth), presentation (UiText, base utils), designsystem (theme, shared components) |
 | `feature/` | Feature modules, each with 3 layers: domain → data → presentation |
 | `composeApp/` | App entry point, root navigation, DI initialization |
-| `server/` | Ktor backend for AI-powered ingredient analysis |
 | `iosApp/` | Native iOS entry point (SwiftUI wrapper for ComposeApp framework) |
 | `shared/` | Legacy KMP shared code (being migrated to core/ modules) |
 
@@ -60,9 +59,6 @@ feature/<name>/
 # Android
 ./gradlew :composeApp:assembleDebug
 
-# Server
-./gradlew :server:run
-
 # iOS
 # Open iosApp/ in Xcode
 
@@ -70,7 +66,6 @@ feature/<name>/
 ./gradlew check                              # All tests
 ./gradlew :core:domain:allTests              # Core domain
 ./gradlew :feature:<name>:<layer>:allTests   # Feature module
-./gradlew :server:test                       # Server
 ```
 
 ## Key Versions

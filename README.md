@@ -53,12 +53,6 @@ The app uses a hybrid approach: a local ingredient database for fast offline loo
 ./gradlew :composeApp:assembleDebug
 ```
 
-### Server
-
-```shell
-./gradlew :server:run
-```
-
 ### iOS
 
 Open the `iosApp/` directory in Xcode and run.
@@ -78,7 +72,6 @@ Dermalyzer/
     designsystem/    -- Material 3 theme, colors, typography, shared components
   feature/           -- Feature modules (three-layer: domain/data/presentation each)
   composeApp/        -- App entry point, root navigation, DI initialization
-  server/            -- Ktor backend API for AI-powered analysis
   iosApp/            -- Native iOS app entry point (SwiftUI shell)
   shared/            -- Legacy KMP shared code
 ```

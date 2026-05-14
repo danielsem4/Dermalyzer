@@ -1,6 +1,7 @@
 package org.dermalyzer.feature.auth.presentation.register
 
 sealed interface RegisterAction {
+    data class OnFullNameChanged(val fullName: String) : RegisterAction
     data class OnEmailChanged(val email: String) : RegisterAction
     data class OnPhoneNumberChanged(val phoneNumber: String) : RegisterAction
     data class OnPasswordChanged(val password: String) : RegisterAction

@@ -26,6 +26,9 @@ class RegisterViewModel(
 
     fun onAction(action: RegisterAction) {
         when (action) {
+            is RegisterAction.OnFullNameChanged -> {
+                _state.update { it.copy(fullName = action.fullName, fullNameError = null) }
+            }
             is RegisterAction.OnEmailChanged -> {
                 _state.update { it.copy(email = action.email, emailError = null) }
             }
@@ -62,11 +65,17 @@ class RegisterViewModel(
     private fun register() {
         val currentState = _state.value
 
+        val isFullNameValid = AuthValidator.validateFullName(currentState.fullName)
         val isEmailValid = AuthValidator.validateEmail(currentState.email)
         val isPhoneValid = AuthValidator.validatePhoneNumber(currentState.phoneNumber)
         val isPasswordValid = AuthValidator.validatePassword(currentState.password)
         val doPasswordsMatch = currentState.password == currentState.confirmPassword
 
+        if (!isFullNameValid) {
+            _state.update {
+                it.copy(fullNameError = UiText.DynamicString("Please enter your full name"))
+            }
+        }
         if (!isEmailValid) {
             _state.update {
                 it.copy(emailError = UiText.DynamicString("Please enter a valid email"))
@@ -87,14 +96,15 @@ class RegisterViewModel(
                 it.copy(confirmPasswordError = UiText.DynamicString("Passwords do not match"))
             }
         }
-        if (!isEmailValid || !isPhoneValid || !isPasswordValid || !doPasswordsMatch) return
+        if (!isFullNameValid || !isEmailValid || !isPhoneValid || !isPasswordValid || !doPasswordsMatch) return
 
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true) }
 
-            when (val result = authRepository.register(currentState.email.trim(), currentState.password, currentState.phoneNumber.trim())) {
+            when (val result = authRepository.register(currentState.fullName.trim(), currentState.email.trim(), currentState.password, currentState.phoneNumber.trim())) {
                 is Result.Success -> {
-                    _events.send(RegisterEvent.NavigateToHome)
+                    _events.send(RegisterEvent.ShowSuccess(UiText.DynamicString(result.data)))
+                    _events.send(RegisterEvent.NavigateToLogin)
                 }
                 is Result.Failure -> {
                     _events.send(RegisterEvent.ShowError(result.error.toUiText()))

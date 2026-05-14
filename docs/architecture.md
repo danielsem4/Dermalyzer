@@ -83,14 +83,6 @@ feature/<name>/
 - DI initialization (`initKoin.kt`) aggregates all Koin modules
 - Platform entry points: `MainActivity.kt` (Android), `MainViewController.kt` (iOS)
 
-### Server Module
-
-`server/` is a pure JVM Ktor application:
-- Proxies AI analysis requests (client never calls AI directly)
-- API key management via environment variables
-- Response caching and rate limiting
-- Currently: `embeddedServer(Netty)` with basic routing
-
 ## Key Patterns
 
 ### Error Handling (Result Type)
@@ -135,12 +127,12 @@ Each module provides a Koin module. All aggregated in `composeApp/.../di/initKoi
 | Build | Gradle + Convention Plugins | AGP 8.11.2 |
 | UI | Compose Multiplatform + Material 3 | 1.10.3 / 1.10.0-alpha05 |
 | DI | Koin | 4.1.0 |
-| Networking | Ktor (client + server) | 3.4.1 |
+| Networking | Ktor (client) | 3.4.1 |
 | Serialization | kotlinx-serialization | 1.9.0 |
 | OCR (Android) | CameraX + ML Kit | Planned |
 | OCR (iOS) | Apple Vision framework | Planned |
 | Local DB | Room (KMP) | Planned |
-| AI Analysis | Server-side, provider TBD | Planned |
+| AI Analysis | Provider TBD | Planned |
 
 ## Dependency Rules
 
@@ -155,5 +147,4 @@ feature:X:data         ← core:domain, core:data, feature:X:domain
 feature:X:presentation ← core:domain, core:presentation, core:designsystem, feature:X:domain, feature:X:data
 
 composeApp ← all feature presentation modules, core modules
-server     ← shared (legacy), standalone Ktor
 ```

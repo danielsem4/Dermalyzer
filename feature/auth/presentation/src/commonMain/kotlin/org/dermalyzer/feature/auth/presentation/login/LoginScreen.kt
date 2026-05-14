@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,9 +28,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -54,13 +56,16 @@ import dermalyzer.feature.auth.presentation.generated.resources.dermalyzer_logo
 import dermalyzer.feature.auth.presentation.generated.resources.forgot_password
 import dermalyzer.feature.auth.presentation.generated.resources.no_account_prompt
 import dermalyzer.feature.auth.presentation.generated.resources.quick_signup
-import kotlinx.coroutines.flow.collectLatest
 import org.dermalyzer.core.designsystem.components.button.DermalyzerGradientButton
 import org.dermalyzer.core.designsystem.components.button.DermalyzerIconButton
 import org.dermalyzer.core.designsystem.components.divider.DermalyzerTextDivider
 import org.dermalyzer.core.designsystem.components.icon.DermalyzerGradientCircleIcon
 import org.dermalyzer.core.designsystem.components.input.DermalyzerTextField
 import org.dermalyzer.core.designsystem.components.text.DermalyzerAnnotatedClickableText
+import org.dermalyzer.core.designsystem.components.toast.DermalyzerToastMessage
+import org.dermalyzer.core.designsystem.components.toast.ToastType
+import org.dermalyzer.core.presentation.util.ObserveAsEvents
+import org.dermalyzer.core.presentation.util.UiText
 import org.dermalyzer.feature.auth.presentation.components.AuthIcons
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -73,26 +78,30 @@ fun LoginScreen(
     viewModel: LoginViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var toastMessage by remember { mutableStateOf<UiText?>(null) }
+    var toastType by remember { mutableStateOf(ToastType.Normal) }
 
-    LaunchedEffect(Unit) {
-        viewModel.events.collectLatest { event ->
-            when (event) {
-                LoginEvent.NavigateToHome -> onNavigateToHome()
-                LoginEvent.NavigateToRegister -> onNavigateToRegister()
-                LoginEvent.NavigateToForgotPassword -> onNavigateToForgotPassword()
-                is LoginEvent.ShowError -> { /* Future: show snackbar */ }
+    ObserveAsEvents(viewModel.events) { event ->
+        when (event) {
+            LoginEvent.NavigateToHome -> onNavigateToHome()
+            LoginEvent.NavigateToRegister -> onNavigateToRegister()
+            LoginEvent.NavigateToForgotPassword -> onNavigateToForgotPassword()
+            is LoginEvent.ShowError -> {
+                toastMessage = event.message
+                toastType = ToastType.Error
             }
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
         Spacer(modifier = Modifier.height(48.dp))
 
         // Welcome Section
@@ -239,6 +248,13 @@ fun LoginScreen(
             actionText = stringResource(Res.string.quick_signup),
             onClick = { viewModel.onAction(LoginAction.OnSignUpClicked) },
             modifier = Modifier.padding(bottom = 32.dp),
+        )
+        }
+
+        DermalyzerToastMessage(
+            message = toastMessage?.asString(),
+            type = toastType,
+            onDismiss = { toastMessage = null },
         )
     }
 }

@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.dermalyzer.core.domain.session.SessionStorage
 import org.dermalyzer.core.domain.util.Result
 import org.dermalyzer.core.presentation.util.UiText
 import org.dermalyzer.core.presentation.util.toUiText
@@ -16,6 +17,7 @@ import org.dermalyzer.feature.auth.domain.validator.AuthValidator
 
 class LoginViewModel(
     private val authRepository: AuthRepository,
+    private val sessionStorage: SessionStorage,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(LoginState())
@@ -83,6 +85,7 @@ class LoginViewModel(
 
             when (val result = authRepository.login(currentState.email.trim(), currentState.password)) {
                 is Result.Success -> {
+                    sessionStorage.saveToken(result.data.token)
                     _events.send(LoginEvent.NavigateToHome)
                 }
                 is Result.Failure -> {
